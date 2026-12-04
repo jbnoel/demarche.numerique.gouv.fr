@@ -18,7 +18,7 @@ class ProConnectService
   end
 
   def self.enabled?
-    ENV['PRO_CONNECT_BASE_URL'].present?
+    !KeycloakService.enabled? && ENV['PRO_CONNECT_BASE_URL'].present?
   end
 
   def self.authorization_uri(force_mfa: false, login_hint: nil)

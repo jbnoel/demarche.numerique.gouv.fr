@@ -5,7 +5,7 @@
 class FranceConnectPlusService < FranceConnectService
   ACCEPTED_ACRS = ['eidas2', 'eidas3'].freeze
 
-  def self.enabled? = ENV.enabled?('FRANCE_CONNECT_PLUS')
+  def self.enabled? = !KeycloakService.enabled? && ENV.enabled?('FRANCE_CONNECT_PLUS')
 
   def self.config = FranceConnectPlusConfig
 

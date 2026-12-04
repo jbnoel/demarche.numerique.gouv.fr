@@ -34,6 +34,8 @@ class ApplicationController < ActionController::Base
   # After the action, so that its own sign in notice does not override this one.
   after_action :confirm_account_kept_after_deletion_notice
 
+  include KeycloakOnlyConcern
+
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
   rescue_from DossierChampsConcern::ChampNotInRevisionError, with: :champ_not_in_revision
 

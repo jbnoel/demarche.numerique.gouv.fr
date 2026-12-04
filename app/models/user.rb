@@ -9,6 +9,7 @@ class User < ApplicationRecord
   include BrevoBlockableConcern
   include DomainMigratableConcern
   include EmailSanitizableConcern
+  include KeycloakAccountConcern
   include PasswordComplexityConcern
   include SessionRegistrableConcern
 

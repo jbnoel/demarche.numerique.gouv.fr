@@ -12,7 +12,7 @@ class FranceConnectService
   }.freeze
 
   def self.enabled?
-    ENV.fetch("FRANCE_CONNECT_ENABLED", "enabled") == "enabled" && ENV['FC_PARTICULIER_BASE_URL_V2'].present?
+    !KeycloakService.enabled? && ENV.fetch("FRANCE_CONNECT_ENABLED", "enabled") == "enabled" && ENV['FC_PARTICULIER_BASE_URL_V2'].present?
   end
 
   def self.config = FranceConnectConfig

@@ -46,6 +46,9 @@ scope 'france_connect_plus', as: :france_connect_plus, controller: :france_conne
   get 'required'
 end
 
+get 'keycloak/login' => 'keycloak#login'
+get 'keycloak/callback' => 'keycloak#callback'
+
 get 'pro_connect' => 'pro_connect#index'
 get 'pro_connect/login' => 'pro_connect#login'
 get 'pro_connect/callback' => 'pro_connect#callback'

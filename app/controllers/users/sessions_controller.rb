@@ -80,9 +80,19 @@ class Users::SessionsController < Devise::SessionsController
       current_user.update(loged_in_with_france_connect: nil)
       current_user&.instructeur&.update(pro_connect_id_token: nil)
 
+      keycloak_id_token_key = KeycloakController.id_token_cache_key(Current.user_session) if Current.user_session.via_keycloak?
+
       sign_out :user
 
       delete_pro_connect_session_info_cookie
+
+      if keycloak_id_token_key && KeycloakService.enabled?
+        id_token = Rails.cache.read(keycloak_id_token_key)
+        Rails.cache.delete(keycloak_id_token_key)
+
+        return redirect_to KeycloakService.logout_url(id_token, post_logout_redirect_uri: logout_url),
+          allow_other_host: true
+      end
 
       if france_connect_id_token?
         return redirect_to france_connect_logout_url(callback: root_url), allow_other_host: true

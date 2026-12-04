@@ -13,6 +13,7 @@ class UserSession < ApplicationRecord
     france_connect: 'france_connect',
     france_connect_plus: 'france_connect_plus',
     pro_connect: 'pro_connect',
+    keycloak: 'keycloak',
   }, prefix: :via
 
   # FranceConnect+ is FranceConnect at a higher eIDAS level

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_buffercache"
   enable_extension "pg_catalog.plpgsql"
@@ -1518,6 +1518,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
     t.string "encrypted_password", default: "", null: false
     t.integer "failed_attempts", default: 0, null: false
     t.datetime "inactive_close_to_expiration_notice_sent_at"
+    t.string "keycloak_sub"
     t.datetime "last_sign_in_at", precision: nil
     t.string "last_sign_in_ip"
     t.string "locale"
@@ -1538,6 +1539,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_100000) do
     t.index "COALESCE(current_sign_in_at, created_at)", name: "index_users_on_inactivity_clock"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["keycloak_sub"], name: "index_users_on_keycloak_sub", unique: true
     t.index ["last_sign_in_at"], name: "index_users_on_last_sign_in_at"
     t.index ["requested_merge_into_id"], name: "index_users_on_requested_merge_into_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true

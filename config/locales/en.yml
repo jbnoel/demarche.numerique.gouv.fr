@@ -893,6 +893,8 @@ en:
         network_error: 'Sorry, SIRET information retrieval is temporarily unavailable. Please try again shortly.'
         not_found: "We haven't found an establishment corresponding to this SIRET number."
         unavailable_for_legal_reasons: 'Information for this establishment is not available (non-diffusable entity).'
+      keycloak:
+        connexion: "Sign in failed. Check that your email address is verified, then try again or contact support."
       pro_connect:
         connexion: "Error trying to connect to ProConnect. Please try again."
         required: "You must use ProConnect to sign in to your administrator space."
