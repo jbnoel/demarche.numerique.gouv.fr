@@ -80,7 +80,9 @@ class Users::SessionsController < Devise::SessionsController
       current_user.update(loged_in_with_france_connect: nil)
       current_user&.instructeur&.update(pro_connect_id_token: nil)
 
-      keycloak_id_token_key = KeycloakController.id_token_cache_key(Current.user_session) if Current.user_session.via_keycloak?
+      # Not Current.user_session: Devise loads the user without callbacks before this action.
+      user_session = current_user.user_sessions.find_by(id: SessionRegistrableConcern.warden_session(warden, :user)[SessionRegistrableConcern::SESSION_KEY])
+      keycloak_id_token_key = KeycloakController.id_token_cache_key(user_session) if user_session&.via_keycloak?
 
       sign_out :user
 
